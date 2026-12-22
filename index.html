@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head>
+<head> <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1a56db">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KARAN DIGITAL SEVA - आधार, पैन कार्ड एवं ऑनलाइन सेवा केंद्र</title>
@@ -167,6 +169,10 @@ function openWhatsApp() {
     <p><strong>अस्वीकरण (Disclaimer):</strong> यह एक सुविधा एवं सूचना पोर्टल है जो नागरिकों को आधिकारिक सरकारी वेबसाइटों तक आसानी से पहुँचने में मदद करता है। यह कोई आधिकारिक सरकारी वेबसाइट नहीं है।</p>
     <p>© 2026 KARAN DIGITAL SEVA | All Rights Reserved</p>
 </footer>
-
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
 </body>
 </html>
