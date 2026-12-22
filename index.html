@@ -164,7 +164,24 @@ function openWhatsApp() {
 
 }
 </script>        
+<!-- ऐप डाउनलोड और गाइड सेक्शन -->
+<div style="background: #f0f7ff; border: 2px dashed #1a56db; border-radius: 12px; padding: 18px; margin: 20px auto; max-width: 600px; text-align: center;">
+  <h3 style="color: #1a56db; margin-top: 0;">📲 KARAN DIGITAL SEVA ऐप अपने फोन में रखें</h3>
+  <p style="font-size: 14px; color: #333; margin-bottom: 12px;">
+    सभी सरकारी सेवाओं और फॉर्म की जानकारी सीधे अपने मोबाइल होम स्क्रीन से पाने के लिए हमारा ऐप इनस्टॉल करें:
+  </p>
 
+  <!-- Android के लिए डायरेक्ट बटन (जब सपोर्ट हो तब अपने आप दिखेगा) -->
+  <button id="installAppBtn" style="display: none; background: #16a34a; color: white; padding: 12px 24px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 10px auto;">
+    ⬇️ अभी ऐप इनस्टॉल करें (Install App)
+  </button>
+
+  <!-- Android और iPhone दोनों के लिए आसान निर्देश -->
+  <div style="text-align: left; background: #ffffff; padding: 12px; border-radius: 8px; font-size: 13px; color: #444; margin-top: 10px;">
+    <p style="margin: 5px 0;"><strong>🤖 Android फोन में:</strong> Chrome ब्राउज़र में ऊपर दाईं तरफ <strong>3 डॉट्स (⋮)</strong> दबाएं और <strong>"Install app"</strong> या <strong>"Add to Home screen"</strong> चुनें।</p>
+    <p style="margin: 5px 0;"><strong>🍎 iPhone में:</strong> Safari ब्राउज़र में नीचे बीच वाले <strong>Share बटन (⬆️)</strong> पर दबाएं और <strong>"Add to Home Screen"</strong> चुनें।</p>
+  </div>
+</div>
 <footer>
     <p><strong>अस्वीकरण (Disclaimer):</strong> यह एक सुविधा एवं सूचना पोर्टल है जो नागरिकों को आधिकारिक सरकारी वेबसाइटों तक आसानी से पहुँचने में मदद करता है। यह कोई आधिकारिक सरकारी वेबसाइट नहीं है।</p>
     <p>© 2026 KARAN DIGITAL SEVA | All Rights Reserved</p>
@@ -173,6 +190,27 @@ function openWhatsApp() {
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js');
   }
+</script>
+    <script>
+  let deferredPrompt;
+  const installAppBtn = document.getElementById('installAppBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installAppBtn.style.display = 'inline-block';
+  });
+
+  installAppBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        installAppBtn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+  });
 </script>
 </body>
 </html>
